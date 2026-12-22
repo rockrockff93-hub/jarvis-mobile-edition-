@@ -10,7 +10,8 @@ const chat=document.getElementById('chat');
 const input=document.getElementById('msg');
 const micBtn=document.getElementById('mic-btn');
 // ===== 3. GEMINI BRAIN (auto-fallback) =====
-async function callGemini(p){ let lastErr;
+async function callGemini(p){ 
+  let lastErr;
 for(const m of MODELS){
 try{
 const res=await fetch(
@@ -52,7 +53,8 @@ function loadVoices(){ voices=speechSynthesis.getVoices(); }
 loadVoices();
 speechSynthesis.onvoiceschanged=loadVoices;
 function speak(t){
-const u=new SpeechSynthesisUtterance(t); u.rate=1.05; u.pitch=0.85;
+const u=new SpeechSynthesisUtterance(t);
+  u.rate=1.05;  u.pitch=0.85;
 const v=voices.find(v=>v.lang.startsWith('en'));
 if(v) u.voice=v;
 speechSynthesis.speak(u);
